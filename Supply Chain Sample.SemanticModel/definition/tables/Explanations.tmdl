@@ -1,0 +1,75 @@
+table Explanations
+	isHidden
+	lineageTag: d08d3023-54c7-4bc4-a08a-f15f0e693036
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a0397a08-03c9-4906-bb8a-96ece45ab0d6
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: 67f95465-3888-4a71-b18a-418936eb4d3e
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Factor
+		dataType: string
+		isHidden
+		lineageTag: 3da363e2-9743-4d30-8ff2-3d7affe1726b
+		summarizeBy: none
+		sourceColumn: Factor
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Risk
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b8e7584a-b5be-497f-8c44-289c2459d824
+		summarizeBy: sum
+		sourceColumn: Risk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Explanations-da57eca1-da42-4086-8190-eab8106fff57 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\juluczni\Documents\Explanations.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product ID", Int64.Type}, {"Location", type text}, {"Factor", type text}, {"Risk", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_Id = 545aed8a-9467-4e7a-ba70-0d4936a7b9dc
+
+	annotation LinkedQueryName = Explanations
+
+	annotation PBI_QueryRelationships = {"columnCount":4,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/Explanations/Changed Type.{Product ID,0}","Section1/Explanations/Changed Type.{Location,1}","Section1/Explanations/Changed Type.{Factor,2}","Section1/Explanations/Changed Type.{Risk,3}"],"ColumnCount":4,"KeyColumnNames":[],"ColumnIdentities":["Section1/Explanations/Changed Type.{Product ID,0}","Section1/Explanations/Changed Type.{Location,1}","Section1/Explanations/Changed Type.{Factor,2}","Section1/Explanations/Changed Type.{Risk,3}"],"RelationshipInfo":[]}
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

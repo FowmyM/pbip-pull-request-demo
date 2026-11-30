@@ -1,0 +1,185 @@
+table 'Backorder Percentage'
+	lineageTag: afa3548f-d351-4b73-8f46-459d6a2d1091
+
+	measure '% on backorder' = AVERAGE('Backorder Percentage'[Backorder %])
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f6edff50-efb2-488b-9138-e2a27a22f994
+
+	measure 'Backorder $' = sum('Backorder Percentage'[Backorder %]) * 10000
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 4970ddf7-c3d5-4101-8309-62facb65c5f5
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Product Availability' = AVERAGE('Backorder Percentage'[Backorder %]) * 15
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 4a944d45-04ac-4e05-b314-dc6420c8a274
+
+	measure '% on time orders' = AVERAGE('Backorder Percentage'[Backorder %])
+		lineageTag: 23a6df86-02dd-44f3-b0b2-c57a4441ae13
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Month
+		dataType: string
+		lineageTag: e331cdcc-d161-4652-a639-ecd166a18eac
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Region
+		dataType: string
+		lineageTag: 8dfe4b0c-3454-4e9f-b40e-7a3a1735d7f1
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Plant
+		dataType: string
+		lineageTag: c952e889-fc52-495d-bfab-fc8dd56391dd
+		summarizeBy: none
+		sourceColumn: Plant
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Product Type'
+		dataType: string
+		lineageTag: 3c7eda2f-5763-4cde-a23b-026cc406c246
+		summarizeBy: none
+		sourceColumn: Product Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Forecast Bias'
+		dataType: string
+		lineageTag: b4478470-196d-492e-8112-55419b50acea
+		summarizeBy: none
+		sourceColumn: Forecast Bias
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Buyer Type'
+		dataType: string
+		lineageTag: e4a9d5cc-56df-4ff9-846c-91425e11f50c
+		summarizeBy: none
+		sourceColumn: Buyer Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Shipment Destination'
+		dataType: string
+		lineageTag: 7629416b-a19f-4834-886c-2cf9e7714daa
+		summarizeBy: none
+		sourceColumn: Shipment Destination
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Shipment Type'
+		dataType: string
+		lineageTag: 5f6599b1-3b13-43b7-aefb-18985f6e3b7b
+		summarizeBy: none
+		sourceColumn: Shipment Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Product ID'
+		dataType: string
+		isHidden
+		lineageTag: 0d95ce6b-447a-4183-a437-1ef1aa51a595
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Forecast Accuracy'
+		dataType: string
+		lineageTag: 7f1fdb66-8ce5-4e11-b838-a61524a2a14e
+		summarizeBy: none
+		sourceColumn: Forecast Accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column Brand
+		dataType: string
+		lineageTag: b28d6aa8-9808-4a78-a149-08f1bb7cf5b9
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Backorder %'
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 0435fb72-21ba-4540-ba1a-2265a854f1de
+		summarizeBy: sum
+		sourceColumn: Backorder %
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distribution Center'
+		dataType: string
+		lineageTag: 4dfd4a92-ac8d-4e9f-a19e-4569756449c3
+		summarizeBy: none
+		sourceColumn: Distribution Center
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Demand Type'
+		dataType: string
+		lineageTag: aa23b2a8-5b22-49fb-aded-ed4dbcce1f29
+		summarizeBy: none
+		sourceColumn: Demand Type
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition 'Backorder Percentage-82de19c2-556d-430b-b59c-abf5ede0122a' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\juluczni\Documents\Backorders %.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Month", type text}, {"Region", type text}, {"Plant", type text}, {"Product Type", type text}, {"Forecast Bias", type text}, {"Buyer Type", type text}, {"Shipment Destination", type text}, {"Shipment Type", type text}, {"Product ID", type text}, {"Forecast Accuracy", type text}, {"Brand", type text}, {"Backorder %", type number}, {"Distribution Center", type text}, {"Demand Type", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_Id = 35f96540-460a-4ca8-8839-8caefc199959
+
+	annotation LinkedQueryName = Backorder Percentage
+
+	annotation PBI_QueryRelationships = {"columnCount":14,"keyColumnNames":[],"queryRelationships":[],"columnIdentities":["Section1/Backorder Percentage/Changed Type.{Month,0}","Section1/Backorder Percentage/Changed Type.{Region,1}","Section1/Backorder Percentage/Changed Type.{Plant,2}","Section1/Backorder Percentage/Changed Type.{Product Type,3}","Section1/Backorder Percentage/Changed Type.{Forecast Bias,4}","Section1/Backorder Percentage/Changed Type.{Buyer Type,5}","Section1/Backorder Percentage/Changed Type.{Shipment Destination,6}","Section1/Backorder Percentage/Changed Type.{Shipment Type,7}","Section1/Backorder Percentage/Changed Type.{Product ID,8}","Section1/Backorder Percentage/Changed Type.{Forecast Accuracy,9}","Section1/Backorder Percentage/Changed Type.{Brand,10}","Section1/Backorder Percentage/Changed Type.{Backorder %,11}","Section1/Backorder Percentage/Changed Type.{Distribution Center,12}","Section1/Backorder Percentage/Changed Type.{Demand Type,13}"],"ColumnCount":14,"KeyColumnNames":[],"ColumnIdentities":["Section1/Backorder Percentage/Changed Type.{Month,0}","Section1/Backorder Percentage/Changed Type.{Region,1}","Section1/Backorder Percentage/Changed Type.{Plant,2}","Section1/Backorder Percentage/Changed Type.{Product Type,3}","Section1/Backorder Percentage/Changed Type.{Forecast Bias,4}","Section1/Backorder Percentage/Changed Type.{Buyer Type,5}","Section1/Backorder Percentage/Changed Type.{Shipment Destination,6}","Section1/Backorder Percentage/Changed Type.{Shipment Type,7}","Section1/Backorder Percentage/Changed Type.{Product ID,8}","Section1/Backorder Percentage/Changed Type.{Forecast Accuracy,9}","Section1/Backorder Percentage/Changed Type.{Brand,10}","Section1/Backorder Percentage/Changed Type.{Backorder %,11}","Section1/Backorder Percentage/Changed Type.{Distribution Center,12}","Section1/Backorder Percentage/Changed Type.{Demand Type,13}"],"RelationshipInfo":[]}
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

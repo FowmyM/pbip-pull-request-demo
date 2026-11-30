@@ -1,0 +1,86 @@
+table Risk
+	isHidden
+	lineageTag: 4b3beeaa-e5f5-4737-9d15-b9eee5649912
+
+	column 'Product ID'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d0614fd9-1a34-4dc4-9e79-67210e17e2f9
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		isHidden
+		lineageTag: 268d99e6-7f1f-4ce3-a137-456825674ae3
+		summarizeBy: none
+		sourceColumn: Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Risk Score'
+		dataType: string
+		isHidden
+		lineageTag: 95429ca5-2d03-4295-958f-e770a7e822a7
+		summarizeBy: none
+		sourceColumn: Risk Score
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	column 'Backorder Risk'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3f372521-a9b2-4875-ba69-8aa6de28fe1e
+		summarizeBy: none
+		sourceColumn: Backorder Risk
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Distribution Center'
+		dataType: string
+		isHidden
+		lineageTag: 1b0ec738-906e-438f-950b-26c7e0a903f8
+		summarizeBy: none
+		sourceColumn: Distribution Center
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isText":true}
+
+	partition Risk-d9078ef0-04f1-4c0d-a009-616523a3fc04 = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(AzureStorage.BlobContents("https://demostoragepbi.blob.core.windows.net/demo/automl%20demo.xlsx"), null, true),
+				    Sheet1_Sheet = Source{[Item="Sheet1",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Sheet1_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Product ID", Int64.Type}, {"Location", type text}, {"Risk Score", type text}, {"Backorder Risk", Int64.Type}, {"Distribution Center", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_Id = 8ecb34a8-a096-4d03-924c-c1a91b337e28
+
+	annotation LinkedQueryName = Risk
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
