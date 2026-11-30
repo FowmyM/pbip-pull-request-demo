@@ -1,24 +1,33 @@
 table 'Backorder Percentage'
 	lineageTag: afa3548f-d351-4b73-8f46-459d6a2d1091
 
+	/// Average share of order lines on backorder.
 	measure '% on backorder' = AVERAGE('Backorder Percentage'[Backorder %])
 		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Backorder KPIs
 		lineageTag: f6edff50-efb2-488b-9138-e2a27a22f994
 
-	measure 'Backorder $' = sum('Backorder Percentage'[Backorder %]) * 10000
+	/// Estimated backorder value, using a flat average order value of $10,000.
+	measure 'Backorder $' =
+			VAR AvgOrderValue = 10000
+			RETURN
+			    SUM ( 'Backorder Percentage'[Backorder %] ) * AvgOrderValue
 		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		displayFolder: Backorder KPIs
 		lineageTag: 4970ddf7-c3d5-4101-8309-62facb65c5f5
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
 
 	measure 'Product Availability' = AVERAGE('Backorder Percentage'[Backorder %]) * 15
 		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Backorder KPIs
 		lineageTag: 4a944d45-04ac-4e05-b314-dc6420c8a274
 
-	measure '% on time orders' = AVERAGE('Backorder Percentage'[Backorder %])
+	/// Share of order lines not on backorder. Previously returned the same value as '% on backorder'.
+	measure '% on time orders' = 1 - [% on backorder]
+		formatString: 0.00%;-0.00%;0.00%
+		displayFolder: Backorder KPIs
 		lineageTag: 23a6df86-02dd-44f3-b0b2-c57a4441ae13
-
-		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Month
 		dataType: string
