@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = Supply Analytics.Risk.Explanations.Logo.Month.Backorder Percentage
+annotation PBI_QueryOrder = SharePointSite.Supply Analytics.Risk.Explanations.Logo.Month.Backorder Percentage
 
 annotation PBI_ProTooling = ["DevMode"]
 
