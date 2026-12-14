@@ -91,17 +91,6 @@
           "type": "BaseTheme"
         }
       ]
-    },
-    {
-      "name": "PBI_CV_FC22EF20_6A7C_4F30_B29B_144CD82E5279",
-      "type": "CustomVisual",
-      "items": [
-        {
-          "name": "PBI_CV_FC22EF20_6A7C_4F30_B29B_144CD82E5279.pbiviz.json",
-          "path": "PBI_CV_FC22EF20_6A7C_4F30_B29B_144CD82E5279.pbiviz.json",
-          "type": "CustomVisualMetadata"
-        }
-      ]
     }
   ],
   "settings": {
