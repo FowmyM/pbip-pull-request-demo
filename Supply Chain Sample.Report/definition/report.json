@@ -54,8 +54,8 @@
       "type": "CustomVisual",
       "items": [
         {
-          "name": "PowerApps_PBI_CV_C29F1DCC_81F5_4973_94AD_0517D44CC06A",
-          "path": "PowerApps_PBI_CV_C29F1DCC_81F5_4973_94AD_0517D44CC06A",
+          "name": "PowerApps_PBI_CV_C29F1DCC_81F5_4973_94AD_0517D44CC06A.pbiviz.json",
+          "path": "PowerApps_PBI_CV_C29F1DCC_81F5_4973_94AD_0517D44CC06A.pbiviz.json",
           "type": "CustomVisualMetadata"
         }
       ]
