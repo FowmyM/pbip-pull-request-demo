@@ -1,0 +1,4 @@
+expression SharePointSite = "https://excelfort.sharepoint.com/sites/Excelfort" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 39e383ca-5b60-47f4-927a-f78588649a85
+
+	annotation PBI_ResultType = Text
