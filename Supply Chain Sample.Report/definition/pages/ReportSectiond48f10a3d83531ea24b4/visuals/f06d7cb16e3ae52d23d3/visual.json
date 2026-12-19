@@ -903,7 +903,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Backorder trend by month'"
+                  "Value": "'Monthly backorder trend'"
                 }
               }
             }
