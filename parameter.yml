@@ -1,0 +1,15 @@
+# Environment-specific values for fabric-cicd.
+# The environment name passed to deploy.py ("prod") must match the keys below.
+
+find_replace:
+  # The SharePointSite parameter points at the Dev site in Git; Prod reads its own site.
+  - find_value: "https://excelfort.sharepoint.com/sites/Excelfort"
+    replace_value:
+      prod: "https://excelfort.sharepoint.com/sites/SupplyChainProd"
+    item_type: "SemanticModel"
+
+semantic_model_binding:
+  models:
+    - semantic_model_name: "Supply Chain Sample"
+      connection_id:
+        prod: "66d85c71-1c28-4977-9aa2-8be9d86e38f5"
