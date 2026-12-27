@@ -1,0 +1,33 @@
+name: BPA check
+
+on:
+  pull_request:
+    branches: [main]   # no paths filter: a skipped required check stays pending
+
+permissions:
+  contents: read
+
+jobs:
+  bpa:
+    runs-on: windows-latest   # Tabular Editor 2 is Windows only
+    env:
+      TE_VERSION: "2.29.0"
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Get Tabular Editor 2
+        shell: pwsh
+        run: |
+          $url = "https://github.com/TabularEditor/TabularEditor/releases/download/$env:TE_VERSION/TabularEditor.$env:TE_VERSION.zip"
+          Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\te.zip"
+          Expand-Archive "$env:RUNNER_TEMP\te.zip" -DestinationPath "$env:RUNNER_TEMP\te"
+
+      - name: Run Best Practice Analyzer
+        shell: pwsh
+        run: |
+          $model = "$env:GITHUB_WORKSPACE\Supply Chain Sample.SemanticModel\definition"
+          $rules = "$env:GITHUB_WORKSPACE\BPARules.json"
+          # TabularEditor.exe is a Windows app, so wait for it and pass its exit code on
+          $p = Start-Process "$env:RUNNER_TEMP\te\TabularEditor.exe" -ArgumentList "`"$model`" -A `"$rules`" -G" -Wait -NoNewWindow -PassThru
+          Write-Host "Tabular Editor exit code: $($p.ExitCode)"
+          exit $p.ExitCode
