@@ -30,6 +30,7 @@ table 'Backorder Percentage'
 		lineageTag: 23a6df86-02dd-44f3-b0b2-c57a4441ae13
 
 	measure 'Backorder Lines' = COUNTROWS ( 'Backorder Percentage' )
+		formatString: #,0
 		displayFolder: Backorder KPIs
 		lineageTag: 8579f1d5-f979-4464-b891-008aaf6376ca
 
