@@ -146,10 +146,10 @@ table 'Backorder Percentage'
 		dataType: double
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: 0435fb72-21ba-4540-ba1a-2265a854f1de
-		summarizeBy: sum
+		summarizeBy: none
 		sourceColumn: Backorder %
 
-		annotation SummarizationSetBy = Automatic
+		annotation SummarizationSetBy = User
 
 	column 'Distribution Center'
 		dataType: string
