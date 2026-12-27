@@ -29,6 +29,10 @@ table 'Backorder Percentage'
 		displayFolder: Backorder KPIs
 		lineageTag: 23a6df86-02dd-44f3-b0b2-c57a4441ae13
 
+	measure 'Backorder Lines' = COUNTROWS ( 'Backorder Percentage' )
+		displayFolder: Backorder KPIs
+		lineageTag: 8579f1d5-f979-4464-b891-008aaf6376ca
+
 	column Month
 		dataType: string
 		lineageTag: e331cdcc-d161-4652-a639-ecd166a18eac
