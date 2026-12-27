@@ -18,7 +18,7 @@ jobs:
       - name: Get Tabular Editor 2
         shell: pwsh
         run: |
-          $url = "https://github.com/TabularEditor/TabularEditor/releases/download/$env:TE_VERSION/TabularEditor.$env:TE_VERSION.zip"
+          $url = "https://github.com/TabularEditor/TabularEditor/releases/download/$env:TE_VERSION/TabularEditor.Portable.zip"
           Invoke-WebRequest $url -OutFile "$env:RUNNER_TEMP\te.zip"
           Expand-Archive "$env:RUNNER_TEMP\te.zip" -DestinationPath "$env:RUNNER_TEMP\te"
 
